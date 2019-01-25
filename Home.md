@@ -1,16 +1,22 @@
+This repo contains models for viral sequence annotation for use with
+the [dnaorg_scripts](https://github.com/nawrockie/dnaorg_scripts)
+package. 
+
 # **initial checkout**
 
-To clone a epn-options perl module repository for the first time, and get it set up:
+To clone a dnaorg-build-directories repository for the first time, and get it set up:
 
 ```bash
-   $ git clone https://github.com/nawrocke/epn-options.git
+   $ git clone https://github.com/nawrocke/dnaorg-build-directories.git
 ```
 
-You're set up on the stable master branch. To do any development, you need to work on the `develop` branch, generally by creating and merging feature branches.
+You're set up on the stable master branch. To make any changes, you
+need to work on the `develop` branch, optionally by creating and
+merging feature branches. 
 
 To switch to develop branches:
 ```bash
-   $ cd epn-options
+   $ cd dnaorg-build-directories
    $ git checkout develop
 ```   
 
@@ -18,7 +24,7 @@ For information about our git workflow, read on.
 
 # **git workflow**
 
-epn-options uses the popular git workflow that's often just called
+dnaorg-build-directories uses the popular git workflow that's often just called
 "git flow". Go read the [2010 blog post by Vincent
 Driessen](http://nvie.com/posts/a-successful-git-branching-model/)
 that describes it. But we use it with the difference that 
@@ -85,21 +91,22 @@ stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
-For example, here's the git flow for a epn-options release.
-Suppose epn-options is currently at version 0.03 and suppose we decide 
-this release will be epn-options 0.1, We can make a new release from
-epn-options's `develop` branch:
+For example, here's the git flow for a dnaorg-build-directories
+release.  Suppose dnaorg-build-directories is currently at version
+0.03 and suppose we decide this release will be
+dnaorg-build-directories 0.1, We can make a new release from
+dnaorg-build-directories's `develop` branch:
 
 ```bash 
-   $ cd epn-options
+   $ cd dnaorg-build-directories
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
      # change version number to 0.1 at one place at top of each README and 
-     # epn-options.pm. Update date in README.
+     # dnaorg-build-directories.pm. Update date in README.
    $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize the release.
 ```
-When you're finished merge the epn-options release branch as follows:
+When you're finished merge the dnaorg-build-directories release branch as follows:
 
 ```bash 
    $ git checkout master
@@ -120,16 +127,16 @@ ________________________________________________________________
 If you need to fix a critical bug and make a new release immediately,
 you create a `hotfix` release with an updated version number, and the
 hotfix release is named accordingly: for example, if we screwed up
-epn-options, `hotfix-0.04` is the updated 0.04 release.
+dnaorg-build-directories, `hotfix-0.04` is the updated 0.04 release.
 
 A hotfix branch comes off `master`, but otherwise is much like a
 release branch.
 
 ```bash 
-   $ cd epn-options
+   $ cd dnaorg-build-directories
    $ git checkout -b hotfix-0.04 master                 
      # change version number to 0.04 at one place at top of each README and 
-     # epn-options.pm. Update date in README.
+     # dnaorg-build-directories.pm. Update date in README.
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
@@ -151,8 +158,9 @@ ________________________________________________________________
 ________________________________________________________________
 ## **Summary of main principles**
 
-There are two long-lived epn-options branches: `origin/master`, and `origin/develop`. All other branches
-have limited lifetimes.
+There are two long-lived dnaorg-build-directories branches:
+`origin/master`, and `origin/develop`. All other branches have limited
+lifetimes.
 
 `master` is stable.  Every commit object on `master` is a tagged
 release, and vice versa.
@@ -160,9 +168,9 @@ release, and vice versa.
 `develop` is for ongoing development destined to be in the next
 release. `develop` should be in a _close-to-release_ state. Another
 package (e.g. Ribosensor) may need to create a release of a downstream
-dependency (e.g. epn-options) at short notice. Therefore, commit objects on
-`develop` are either small features in a single commit, or a merge of
-a finished feature branch.
+dependency (e.g. dnaorg-build-directories) at short notice. Therefore,
+commit objects on `develop` are either small features in a single
+commit, or a merge of a finished feature branch.
 
 We make a *feature branch* off `develop` for any nontrivial new work --
 anything that you aren't sure will be a single commit on `develop`. A
