@@ -101,8 +101,7 @@ dnaorg-build-directories's `develop` branch:
    $ cd dnaorg-build-directories
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
-     # change version number to 0.1 at one place at top of each README and 
-     # dnaorg-build-directories.pm. Update date in README.
+     # change version number and date at top of README
    $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize the release.
 ```
@@ -135,8 +134,7 @@ release branch.
 ```bash 
    $ cd dnaorg-build-directories
    $ git checkout -b hotfix-0.04 master                 
-     # change version number to 0.04 at one place at top of each README and 
-     # dnaorg-build-directories.pm. Update date in README.
+      # change version number and date at top of README
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
